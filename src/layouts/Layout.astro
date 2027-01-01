@@ -6,6 +6,7 @@ export interface Props {
   description?: string
   image?: string
   url?: string
+  noindex?: boolean
 }
 
 const {
@@ -13,6 +14,7 @@ const {
   description = 'La primera liga online y presencial de Cross Training en formato competitivo. Temporadas de 3 meses, categorías por nivel y equipos de 3 personas.',
   image = '/favicon.svg',
   url = 'https://timecupleague.com',
+  noindex = false,
 } = Astro.props
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || url)
@@ -49,7 +51,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || url)
     <meta property="twitter:image" content={image} />
 
     <!-- Additional Meta Tags -->
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
     <meta name="author" content="TimeCup League" />
     <meta name="theme-color" content="#4714DB" />
   </head>
