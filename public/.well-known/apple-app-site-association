@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["Q8M6X7CT7X.com.timecupleague.app"],
+        "components": [{ "/": "/unirse" }, { "/": "/unirse/" }]
+      }
+    ]
+  }
+}

@@ -1,0 +1,163 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Header from '../components/sections/Header.astro'
+import Footer from '../components/sections/Footer.astro'
+---
+
+<Layout
+  title="Únete con tu código - TimeCup League"
+  description="Usa tu código para unirte desde la app de TimeCup League."
+  noindex>
+  <Header />
+  <main class="join">
+    <section id="join-ready" hidden>
+      <h1>Únete con tu código</h1>
+      <p>Este es tu código. Al abrirlo en la app verás a qué liga y a qué Box corresponde antes de unirte.</p>
+
+      <div class="code-box">
+        <p id="join-code" class="code"></p>
+        <button id="join-copy" type="button" class="btn-outline">Copiar código</button>
+        <p id="join-copy-status" class="status" role="status"></p>
+      </div>
+
+      <h2>Si ya tienes la app</h2>
+      <a id="join-open" class="btn-primary">Abrir en la app</a>
+
+      <h2>Si todavía no la tienes</h2>
+      <p>Instálala desde aquí. Después, vuelve a esta página y pulsa «Abrir en la app», o pega el código en ella.</p>
+    </section>
+
+    <section id="join-error" hidden>
+      <h1 id="join-error-title"></h1>
+      <p>
+        Vuelve a escanear el QR o abre de nuevo el enlace completo. Si sigue sin funcionar, pide el código a tu
+        Box y escríbelo en la app.
+      </p>
+    </section>
+
+    <noscript>
+      <h1>Únete con tu código</h1>
+      <p>
+        Para ver tu código aquí, activa JavaScript. También lo encontrarás al final del enlace, después de «c=».
+      </p>
+    </noscript>
+
+    <div class="stores">
+      <a href="https://apps.apple.com/es/app/timecupleague/id6756576585" class="btn-secondary">
+        <img src="/img/apple.svg" alt="" />App Store
+      </a>
+      <a
+        id="join-play"
+        href="https://play.google.com/store/apps/details?id=com.timecupleague.app"
+        class="btn-secondary">
+        <img src="/img/chrome.svg" alt="" />Google Play
+      </a>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  // Deliberately loose: only the app can tell whether a code exists.
+  const CODE_PATTERN = /^[A-Za-z0-9_-]{3,64}$/
+
+  const byId = (id: string) => document.getElementById(id)!
+
+  const code = (new URLSearchParams(window.location.search).get('c') ?? '').trim()
+
+  if (CODE_PATTERN.test(code)) {
+    byId('join-code').textContent = code
+    byId('join-open').setAttribute('href', `timecupleague://unirse?c=${encodeURIComponent(code)}`)
+
+    // Google Play hands the referrer to the app on its first launch after the install.
+    const play = byId('join-play')
+    play.setAttribute('href', `${play.getAttribute('href')}&referrer=${encodeURIComponent(code)}`)
+
+    byId('join-copy').addEventListener('click', async () => {
+      const status = byId('join-copy-status')
+      try {
+        await window.navigator.clipboard.writeText(code)
+        status.textContent = 'Código copiado'
+      } catch {
+        status.textContent = 'No se ha podido copiar. Mantén pulsado el código para copiarlo.'
+      }
+    })
+
+    byId('join-ready').hidden = false
+  } else {
+    byId('join-error-title').textContent = code ? 'El código no es válido' : 'Falta el código'
+    byId('join-error').hidden = false
+  }
+</script>
+
+<style>
+  .join {
+    max-width: 560px;
+    min-height: 70vh;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  h1 {
+    margin-bottom: 1rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  h2 {
+    margin: 2rem 0 0.75rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .code-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    border-radius: 8px;
+    background: #21262c;
+  }
+
+  .code {
+    max-width: 100%;
+    font-family: 'Geist Mono', monospace;
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: anywhere;
+    user-select: all;
+  }
+
+  .code-box .btn-outline {
+    background: transparent;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  .status {
+    font-size: 0.875rem;
+    text-align: center;
+  }
+
+  .status:empty {
+    display: none;
+  }
+
+  .stores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .stores a {
+    flex: 1 1 180px;
+    justify-content: center;
+  }
+</style>
