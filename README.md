@@ -61,6 +61,11 @@ El resto de páginas se pueden desarrollar y construir sin estas variables.
 | `/change-password`     | Cambio de contraseña (Supabase)       |
 | `/email-confirmado`    | Callback de confirmación de email     |
 | `/eliminar-cuenta`     | Instrucciones para eliminar la cuenta |
+| `/unirse?c=<código>`   | Código para unirse desde la app       |
+
+### Enlaces que abren la app
+
+`public/.well-known/` contiene los archivos con los que iOS y Android comprueban que `/unirse` puede abrir la app. Tienen que responder en `https://timecupleague.com` sin redirecciones y como `application/json` (lo fija `vercel.json`).
 
 ## Estructura
 

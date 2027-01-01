@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.timecupleague.app",
+      "sha256_cert_fingerprints": [
+        "FF:EF:98:DB:FA:7A:7C:F3:F3:27:5D:13:74:0D:CF:C0:57:8F:B2:5A:32:9D:8C:D0:5F:D7:2E:52:83:42:8E:AB"
+      ]
+    }
+  }
+]
